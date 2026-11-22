@@ -1,0 +1,8 @@
+{
+  "timezone": {
+    "description": "她的表用哪个时区",
+    "type": "string",
+    "hint": "默认 Asia/Shanghai；一般不用改",
+    "default": "Asia/Shanghai"
+  }
+}

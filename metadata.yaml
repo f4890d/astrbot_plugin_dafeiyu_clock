@@ -1,0 +1,12 @@
+name: astrbot_plugin_dafeiyu_clock
+display_name: 小鲸鱼的表
+desc: 给 AstrBot 里的角色一块自己的表和一个闹钟：随时查现在几点（带星期、时段、时区）、算两个时间点隔了多久、能定「过一会儿回来说一句」的提醒，也能回头列一下还欠着哪些提醒没响
+help: 问她「现在几点」「这首歌跑了多久」，跟她说「半小时后提醒我喝水」「明天八点跟我说早安」，或者问「我还有几个提醒」
+version: 0.3.0
+author: zexuan604
+repo: https://github.com/f4890d/astrbot_plugin_dafeiyu_clock
+support_platforms:
+  - aiocqhttp
+  - weixin_oc
+  - bluewhale
+  - webchat
