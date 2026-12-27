@@ -47,6 +47,7 @@ AstrBot 本来会在每条消息里塞一句 `Current datetime: ...`，所以角
 
 ## 变更记录
 
+- 0.3.1：日志不再打印提醒正文（只记字数）；解析「12-25 08:00」这类月日时间时不再丢失月份日期；自测补时间解析用例。
 - 0.3.0：新增 `list_reminders` 工具与 `/提醒` 命令；列表带倒计时、按时间排序、正文截断；`support_platforms` 补 `bluewhale`/`webchat`。
 - 0.2.0：新增 `remind_me` 与 15 秒轮询的提醒队列。
 - 0.1.0：`check_clock`、`time_span`。

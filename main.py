@@ -56,6 +56,7 @@ _FORMATS = (
     "%H:%M:%S",
     "%H:%M",
 )
+_TIME_ONLY_FORMATS = {"%H:%M:%S", "%H:%M"}
 
 
 def _segment(hour: int) -> str:
@@ -313,7 +314,7 @@ class DafeiyuClock(Star):
             return
         try:
             await self.context.send_message(umo, MessageChain([Plain(f"（到点了）{text}")]))
-            logger.info("[clock] 提醒已发: %s", text[:40])
+            logger.info("[clock] 提醒已发（%s 字）", len(text))
         except Exception as exc:  # noqa: BLE001
             logger.warning("[clock] 提醒发不出去，先丢掉这条: %s", exc)
 
@@ -350,11 +351,18 @@ class DafeiyuClock(Star):
                 parsed = _dt.datetime.strptime(raw, fmt)
             except ValueError:
                 continue
-            if parsed.year == 1900:  # 只给了时分：补今天
-                parsed = now.replace(
-                    hour=parsed.hour, minute=parsed.minute, second=parsed.second,
-                    microsecond=0,
-                )
+            if parsed.year == 1900:  # 只给了时分补今天；给了月日补今年（保住月日）
+                if fmt in _TIME_ONLY_FORMATS:
+                    parsed = now.replace(
+                        hour=parsed.hour, minute=parsed.minute, second=parsed.second,
+                        microsecond=0,
+                    )
+                else:
+                    parsed = now.replace(
+                        month=parsed.month, day=parsed.day,
+                        hour=parsed.hour, minute=parsed.minute, second=parsed.second,
+                        microsecond=0,
+                    )
             return parsed.replace(tzinfo=parsed.tzinfo or self._tz())
         try:  # ISO 兜底（带时区的）
             return _dt.datetime.fromisoformat(raw).astimezone(self._tz())

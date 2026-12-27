@@ -1,6 +1,6 @@
 """提醒列表的离线自测：不连 AstrBot，只测 store 与渲染这两段纯逻辑。
 
-跑法：用装好 AstrBot 的解释器跑 `python -X utf8 test_reminders.py`（不用起 AstrBot 本体）。
+跑法：F:\\dafeiyu\\uv\\tools\\astrbot\\Scripts\\python.exe -X utf8 test_reminders.py
 """
 
 from __future__ import annotations
@@ -65,6 +65,21 @@ check("空队列", empty.upcoming(NOW) == [], empty.items)
 
 parse_ok = mod.parse_when("半小时后", NOW) == NOW + dt.timedelta(minutes=30)
 check("parse_when 没被改坏", parse_ok, mod.parse_when("半小时后", NOW))
+
+
+class _FakeClock:
+    def _now(self):
+        return NOW
+
+    def _tz(self):
+        return TZ
+
+
+fake = _FakeClock()
+parsed_month_day = mod.DafeiyuClock._parse(fake, "12-25 08:00")
+check("月日时间不丢月份", parsed_month_day == dt.datetime(2026, 12, 25, 8, 0, tzinfo=TZ), parsed_month_day)
+parsed_time_only = mod.DafeiyuClock._parse(fake, "20:30")
+check("纯时刻补今天", parsed_time_only == dt.datetime(2026, 11, 22, 20, 30, tzinfo=TZ), parsed_time_only)
 
 print("\n结果：", "ALL OK" if fail == 0 else f"{fail} 条失败")
 sys.exit(1 if fail else 0)
